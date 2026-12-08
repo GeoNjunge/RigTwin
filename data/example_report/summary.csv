@@ -1,0 +1,2 @@
+start,end,expected_samples,received_samples,availability_pct,drilling_seconds,other_seconds,unknown_seconds,observed_drilling_progress_m,depth_coverage_seconds,average_rop_mph,peak_pressure_bar,peak_ambient_c,observed_flow_imbalance_m3,flow_coverage_seconds,run_id
+0,150,150,150,100.0,150,0,0,0.5074548871468778,150,12.178917291525067,136.6644022264431,25.40960478714038,-0.00033003461662584825,150,1

@@ -1,0 +1,36 @@
+{
+  "start": 0,
+  "end": 150,
+  "expected_samples": 150,
+  "received_samples": 150,
+  "availability_pct": 100.0,
+  "drilling_seconds": 150,
+  "other_seconds": 0,
+  "unknown_seconds": 0,
+  "observed_drilling_progress_m": 0.5074548871468778,
+  "depth_coverage_seconds": 150,
+  "average_rop_mph": 12.178917291525067,
+  "peak_pressure_bar": 136.6644022264431,
+  "peak_ambient_c": 25.40960478714038,
+  "observed_flow_imbalance_m3": -0.00033003461662584825,
+  "flow_coverage_seconds": 150,
+  "incidents": [
+    {
+      "run_id": 1,
+      "kind": "hydraulic",
+      "start": 62,
+      "detected": 66,
+      "end": null,
+      "status": "active",
+      "evidence": {
+        "expected_bar": 101.82400095820013,
+        "residual_bar": 31.856005917264454,
+        "measured_bar": 133.68000687546458
+      }
+    }
+  ],
+  "run_id": 1,
+  "notes": [
+    "Review pressure deviation; root cause unconfirmed."
+  ]
+}

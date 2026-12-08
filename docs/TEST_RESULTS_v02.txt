@@ -1,0 +1,24 @@
+test_bias (test_instrumentation.InstrumentationTests.test_bias) ... ok
+test_catalog (test_instrumentation.InstrumentationTests.test_catalog) ... ok
+test_duplicate_time (test_instrumentation.InstrumentationTests.test_duplicate_time) ... ok
+test_freeze (test_instrumentation.InstrumentationTests.test_freeze) ... ok
+test_invalid (test_instrumentation.InstrumentationTests.test_invalid) ... ok
+test_recovery (test_instrumentation.InstrumentationTests.test_recovery) ... ok
+test_replay (test_instrumentation.InstrumentationTests.test_replay) ... ok
+test_sequence (test_instrumentation.InstrumentationTests.test_sequence) ... ok
+test_spike (test_instrumentation.InstrumentationTests.test_spike) ... ok
+test_thermal_drift (test_instrumentation.InstrumentationTests.test_thermal_drift) ... ok
+test_boundary (test_physics.PhysicsTests.test_boundary) ... ok
+test_conservation (test_physics.PhysicsTests.test_conservation) ... ok
+test_depth (test_physics.PhysicsTests.test_depth) ... ok
+test_environment (test_physics.PhysicsTests.test_environment) ... ok
+test_finite (test_physics.PhysicsTests.test_finite) ... ok
+test_heat (test_physics.PhysicsTests.test_heat) ... ok
+test_invalid (test_physics.PhysicsTests.test_invalid) ... ok
+test_pressure (test_physics.PhysicsTests.test_pressure) ... ok
+test_repeatability (test_physics.PhysicsTests.test_repeatability) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.394s
+
+OK

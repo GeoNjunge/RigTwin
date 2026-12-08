@@ -1,0 +1,14 @@
+test_boundary (test_physics.PhysicsTests.test_boundary) ... ok
+test_conservation (test_physics.PhysicsTests.test_conservation) ... ok
+test_depth (test_physics.PhysicsTests.test_depth) ... ok
+test_environment (test_physics.PhysicsTests.test_environment) ... ok
+test_finite (test_physics.PhysicsTests.test_finite) ... ok
+test_heat (test_physics.PhysicsTests.test_heat) ... ok
+test_invalid (test_physics.PhysicsTests.test_invalid) ... ok
+test_pressure (test_physics.PhysicsTests.test_pressure) ... ok
+test_repeatability (test_physics.PhysicsTests.test_repeatability) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.334s
+
+OK

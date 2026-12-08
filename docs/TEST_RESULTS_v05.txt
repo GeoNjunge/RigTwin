@@ -1,0 +1,48 @@
+test_bias (test_diagnostics.DiagnosticTests.test_bias) ... ok
+test_frozen (test_diagnostics.DiagnosticTests.test_frozen) ... ok
+test_heat_fault (test_diagnostics.DiagnosticTests.test_heat_fault) ... ok
+test_hot_normal (test_diagnostics.DiagnosticTests.test_hot_normal) ... ok
+test_invalid (test_diagnostics.DiagnosticTests.test_invalid) ... ok
+test_load_change (test_diagnostics.DiagnosticTests.test_load_change) ... ok
+test_loss (test_diagnostics.DiagnosticTests.test_loss) ... ok
+test_restriction (test_diagnostics.DiagnosticTests.test_restriction) ... ok
+test_speed_change (test_diagnostics.DiagnosticTests.test_speed_change) ... ok
+test_spike (test_diagnostics.DiagnosticTests.test_spike) ... ok
+test_duplicate (test_historian.TestHistorian.test_duplicate) ... ok
+test_gap (test_historian.TestHistorian.test_gap) ... ok
+test_network (test_historian.TestHistorian.test_network) ... ok
+test_null (test_historian.TestHistorian.test_null) ... ok
+test_outage (test_historian.TestHistorian.test_outage) ... ok
+test_restart (test_historian.TestHistorian.test_restart) ... ok
+test_run_identity (test_historian.TestHistorian.test_run_identity) ... ok
+test_bias (test_instrumentation.InstrumentationTests.test_bias) ... ok
+test_catalog (test_instrumentation.InstrumentationTests.test_catalog) ... ok
+test_duplicate_time (test_instrumentation.InstrumentationTests.test_duplicate_time) ... ok
+test_freeze (test_instrumentation.InstrumentationTests.test_freeze) ... ok
+test_invalid (test_instrumentation.InstrumentationTests.test_invalid) ... ok
+test_recovery (test_instrumentation.InstrumentationTests.test_recovery) ... ok
+test_replay (test_instrumentation.InstrumentationTests.test_replay) ... ok
+test_sequence (test_instrumentation.InstrumentationTests.test_sequence) ... ok
+test_spike (test_instrumentation.InstrumentationTests.test_spike) ... ok
+test_thermal_drift (test_instrumentation.InstrumentationTests.test_thermal_drift) ... ok
+test_invalid (test_modbus.TestModbus.test_invalid) ... ok
+test_outage_recovery (test_modbus.TestModbus.test_outage_recovery) ... ok
+test_publish (test_modbus.TestModbus.test_publish) ... ok
+test_range (test_modbus.TestModbus.test_range) ... ok
+test_roundtrip (test_modbus.TestModbus.test_roundtrip) ... ok
+test_vector (test_modbus.TestModbus.test_vector) ... ok
+test_write_rejected (test_modbus.TestModbus.test_write_rejected) ... ok
+test_boundary (test_physics.PhysicsTests.test_boundary) ... ok
+test_conservation (test_physics.PhysicsTests.test_conservation) ... ok
+test_depth (test_physics.PhysicsTests.test_depth) ... ok
+test_environment (test_physics.PhysicsTests.test_environment) ... ok
+test_finite (test_physics.PhysicsTests.test_finite) ... ok
+test_heat (test_physics.PhysicsTests.test_heat) ... ok
+test_invalid (test_physics.PhysicsTests.test_invalid) ... ok
+test_pressure (test_physics.PhysicsTests.test_pressure) ... ok
+test_repeatability (test_physics.PhysicsTests.test_repeatability) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 5.243s
+
+OK

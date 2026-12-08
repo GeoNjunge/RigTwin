@@ -1,0 +1,34 @@
+model MotorCooling
+  parameter Integer scenario(min=1,max=4)=4 "1 normal, 2 hot, 3 degraded, 4 hot degraded";
+  parameter Real ambient_c = if scenario == 2 or scenario == 4 then 41 else 25;
+  parameter Real load(min=0,max=1)=1;
+  parameter Real fault_time(unit="s")=60;
+  parameter Real C(unit="J/K")=120000;
+  parameter Real G(unit="W/K")=200;
+  parameter Real rated_heat(unit="W")=4000;
+  Modelica.Thermal.HeatTransfer.Sources.PrescribedHeatFlow heatSource annotation(Placement(transformation(extent={{-90,-10},{-70,10}})));
+  Modelica.Thermal.HeatTransfer.Components.HeatCapacitor motor(C=C,T(start=273.15+ambient_c+rated_heat*load/G,fixed=true)) annotation(Placement(transformation(extent={{-50,-10},{-30,10}})));
+  Modelica.Thermal.HeatTransfer.Components.Convection cooling annotation(Placement(transformation(extent={{0,-10},{20,10}})));
+  Modelica.Thermal.HeatTransfer.Sources.FixedTemperature air(T=273.15+ambient_c) annotation(Placement(transformation(extent={{70,-10},{50,10}})));
+  Modelica.Thermal.HeatTransfer.Sensors.TemperatureSensor sensor annotation(Placement(transformation(extent={{-40,30},{-20,50}})));
+  Real cooling_fraction;
+  Real motor_c(unit="degC");
+  Real expected_c(unit="degC");
+  Real residual_c(unit="K");
+  Real heat_rejected_w(unit="W");
+  Real energy_balance_w(unit="W");
+equation
+  cooling_fraction = if (scenario == 3 or scenario == 4) and time >= fault_time then 0.5 else 1;
+  heatSource.Q_flow = rated_heat*load;
+  cooling.Gc = G*cooling_fraction;
+  connect(heatSource.port,motor.port) annotation(Line(points={{-70,0},{-40,0},{-40,-10}},color={191,0,0}));
+  connect(motor.port,cooling.solid) annotation(Line(points={{-40,-10},{-40,-20},{-10,-20},{-10,0},{0,0}},color={191,0,0}));
+  connect(cooling.fluid,air.port) annotation(Line(points={{20,0},{50,0}},color={191,0,0}));
+  connect(motor.port,sensor.port) annotation(Line(points={{-40,-10},{-60,-10},{-60,40},{-40,40}},color={191,0,0}));
+  motor_c = sensor.T - 273.15;
+  expected_c = ambient_c + rated_heat*load/G;
+  residual_c = motor_c - expected_c;
+  heat_rejected_w = cooling.solid.Q_flow;
+  energy_balance_w = rated_heat*load - heat_rejected_w - C*der(motor.T);
+  annotation(experiment(StartTime=0,StopTime=1800,Interval=1,Tolerance=1e-6),Diagram(coordinateSystem(extent={{-100,-100},{100,100}})));
+end MotorCooling;

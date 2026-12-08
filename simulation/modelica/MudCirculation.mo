@@ -1,0 +1,37 @@
+model MudCirculation
+  parameter Integer scenario = 1 "1 normal hot, 2 restriction, 3 loss, 4 pump step";
+  parameter Real faultTime(unit="s") = 60;
+  parameter Real ambient_c = 41;
+  parameter Real load = 1;
+  parameter Real tankCapacity(unit="m3") = 60;
+  Real pump_rpm;
+  Real restriction;
+  Real loss_lps;
+  Real flow_in_lps(start=25, fixed=true);
+  Real flow_out_lps;
+  Real pressure_bar(start=100, fixed=true);
+  Real tank_volume_m3(start=40, fixed=true);
+  Real mud_c(start=35, fixed=true);
+  Real pressure_target_bar;
+  Real resistance;
+  Real hydraulic_power_kw;
+  Real balance_error_m3;
+  Real cumulative_loss_m3(start=0, fixed=true);
+equation
+  pump_rpm = if scenario == 4 and time >= faultTime then 75 else 100;
+  restriction = if scenario == 2 and time >= faultTime then 1.35 else 1;
+  loss_lps = if scenario == 3 and time >= faultTime then 2 else 0;
+  der(flow_in_lps) = (0.25*pump_rpm - flow_in_lps)/2;
+  der(mud_c) = (ambient_c + 8*load - mud_c)/900;
+  resistance = 0.16*exp(-0.015*(mud_c-35))*restriction;
+  pressure_target_bar = resistance*flow_in_lps^2;
+  der(pressure_bar) = (pressure_target_bar-pressure_bar)/2;
+  flow_out_lps = max(0,flow_in_lps-loss_lps);
+  der(tank_volume_m3) = (flow_out_lps-flow_in_lps)/1000;
+  der(cumulative_loss_m3) = (flow_in_lps-flow_out_lps)/1000;
+  balance_error_m3 = tank_volume_m3 + cumulative_loss_m3 - 40;
+  hydraulic_power_kw = 0.1*pressure_bar*flow_in_lps;
+  assert(scenario >= 1 and scenario <= 4,"Unknown scenario");
+  assert(tank_volume_m3 >= 0 and tank_volume_m3 <= tankCapacity,"Inventory boundary reached");
+  annotation(experiment(StartTime=0, StopTime=150, Interval=1, Tolerance=1e-6));
+end MudCirculation;

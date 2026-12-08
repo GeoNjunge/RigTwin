@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "N01",
+    "fault": false,
+    "baseline": false,
+    "contextual": false,
+    "contextual_detected_s": null
+  },
+  {
+    "scenario": "N02",
+    "fault": false,
+    "baseline": true,
+    "contextual": false,
+    "contextual_detected_s": null
+  },
+  {
+    "scenario": "N03",
+    "fault": false,
+    "baseline": false,
+    "contextual": false,
+    "contextual_detected_s": null
+  },
+  {
+    "scenario": "N07",
+    "fault": false,
+    "baseline": false,
+    "contextual": false,
+    "contextual_detected_s": null
+  },
+  {
+    "scenario": "F03",
+    "fault": true,
+    "baseline": true,
+    "contextual": true,
+    "contextual_detected_s": 689
+  },
+  {
+    "scenario": "F08",
+    "fault": true,
+    "baseline": true,
+    "contextual": true,
+    "contextual_detected_s": 689
+  }
+]
