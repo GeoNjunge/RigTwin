@@ -1,4 +1,4 @@
-# Diagnostics walkthrough
+# Diagnostics
 
 The detector receives measured frames only. The benchmark alone knows scenario labels. No external dependencies.
 
@@ -10,9 +10,3 @@ The detector receives measured frames only. The benchmark alone knows scenario l
 ## Evaluation
 `benchmark.py` compares a naive 60 C threshold with the contextual thermal detector on six 1800-second synthetic scenarios using the same seeded measurements. Episode-level classification counts whether any thermal incident occurred per scenario. Four normal scenarios: baseline 1 false positive, contextual 0. Two cooling faults: both detected by both detectors. Contextual detection at second 689 for both, or 629 seconds after injection at second 60. This is slow because of thermal inertia and the chosen residual threshold; the earlier 10-second target from fault onset is not met. The baseline flags the hot fault scenario even before injection, so its positive classification is not evidence of timely fault detection. No real-world performance claim is justified. The detector uses the same nominal model family as the simulator, so model mismatch and field calibration remain untested. Thresholds are illustrative, not safety limits. Never suppress independent equipment protections.
 
-## Reading order
-1. Read `valid` and `Diagnostics.evaluate` to see quality gating and residual calculation.
-2. Read `IncidentTracker.update` to understand persistence, hysteresis and unknown state.
-3. Run `python3 benchmark.py` and inspect `data/diagnostic_benchmark.json`.
-4. Run `python3 -m unittest discover -s tests -v`.
-5. Collect a run with the previous release's server and collector, query the run ID, then run `diagnose.py`.

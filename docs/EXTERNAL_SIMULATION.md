@@ -1,5 +1,5 @@
 # External simulation replay (v1.4)
-Raw exports supplied by the user are preserved in data/modelica_exports. The 41 C mud normal and 41 C thermal fault traces are compatible; the 25 C thermal normal trace is retained but rejected when paired with the hot mud trace. Each export has 1803 rows, reduced to 1801 integer-second samples (last sample wins at duplicate event timestamps; non-grid event samples omitted). No interpolation or missing samples accepted.
+Raw simulation exports are preserved in data/modelica_exports. The 41 C mud normal and 41 C thermal fault traces are compatible; the 25 C thermal normal trace is retained but rejected when paired with the hot mud trace. Each export has 1803 rows, reduced to 1801 integer-second samples (last sample wins at duplicate event timestamps; non-grid event samples omitted). No interpolation or missing samples accepted.
 
 Run from repository root:
 

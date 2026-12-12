@@ -17,3 +17,29 @@ case 'bop':cyl(0,0,0,.45,3.5,steel);for(const y of [.25,1.3,2.4,3.3])flange(y);f
 case 'christmas_tree':cyl(0,0,0,.35,3.2,steel);for(const y of [.2,1,1.8,2.7,3.1])flange(y,.48);for(const y of [1.4,2.3]){box(0,y,0,.65,.55,.65,red);rod([-1.1,y,0],[1.1,y,0],.16,steel);for(const x of [-1.1,1.1])rod([x,y,-.25],[x,y,.25],.27,red)}break;
 case 'sensor':cyl(0,0,0,.16,.65,steel);cyl(0,.65,0,.42,.24,dark);rod([-.55,1.1,0],[.55,1.1,0],.42,blue);rod([.55,1.1,0],[.62,1.1,0],.3,dark);box(0,1.5,0,.45,.2,.45,steel);break;
 }return parts;}
+
+// Illustrative site coordinates, not surveyed Amosing layout.
+export const siteLayout=[
+ ['derrick',0,0,0],['top_drive',0,12,0],['drillstring',0,2,0],
+ ['bop',0,-1.6,0],['drawworks',-5,0,0],['iron_roughneck',2,2,1],
+ ['mud_pump',-10,0,8],['motor',-14,0,8],['mud_tank',-10,0,14],
+ ['shale_shaker',-3,0,14],['sensor',-8,2,8],['christmas_tree',15,0,-8]
+];
+export function buildSite(){
+ const parts=[];
+ const box=(x,y,z,w,h,d,c)=>parts.push({type:'box',x,y,z,w,h,d,c});
+ const pipe=(a,b,c)=>parts.push({type:'rod',a,b,r:.12,c});
+ // Thin pad tiles leave the well centre open for a schematic cutaway.
+ box(-11,-.35,0,20,.5,38,'#b99a70');box(11,-.35,0,20,.5,38,'#b99a70');
+ box(0,-.35,-10,2,.5,18,'#b99a70');box(0,-.35,10,2,.5,18,'#b99a70');
+ for(const [id,x,y,z] of siteLayout){for(const p of build(id)){parts.push(p.type==='box'?{...p,x:p.x+x,y:p.y+y,z:p.z+z}:{...p,a:p.a.map((v,i)=>v+[x,y,z][i]),b:p.b.map((v,i)=>v+[x,y,z][i])});}}
+ // Schematic circulation route, supply blue and return ochre.
+ for(const [a,b] of [[[-10,1,12],[-10,1,9]], [[-8,2,8],[-4,2,8]],[[-4,2,8],[-4,2,0]],[[-4,2,0],[-4,12,0]],[[-4,12,0],[0,12,0]]])pipe(a,b,'#258dbb');
+ for(const [a,b] of [[[0,0,0],[0,0,14]],[[0,0,14],[-3,1,14]],[[-5,1,14],[-7,1,14]]])pipe(a,b,'#a87536');
+ pipe([0,-2,0],[0,-12,0],'#566c79');
+ box(15,.05,-8,7,.15,7,'#777b76');
+ // Pipe storage and generic control cabin; no assigned measurements.
+ for(let i=0;i<6;i++)pipe([5,.45,5+i*.5],[13,.45,5+i*.5],'#647786');
+ box(7,1.5,-5,4,3,3,'#e3e4df');box(7,2,-3.47,2.8,.8,.08,'#287e9c');
+ return parts;
+}

@@ -1,4 +1,4 @@
-# Virtual instrumentation walkthrough
+# Virtual instrumentation
 
 Read `catalog.py`, `sensor.py`, `bank.py`, then `run_instrumented.py`. The physical simulator is unchanged. Each second its snapshot is converted into a measurement frame. The diagnostic engine will receive only that frame, never the truth or fault schedule.
 
@@ -10,13 +10,6 @@ Measured value = physical value + Gaussian noise + k(Tambient − 25°C) + injec
 
 `SensorBank` owns sequence numbers and the coherent frame. The fourteen float tags follow the register map. Bit i of quality_mask marks tag i invalid. A zero mask does not prove accuracy. Sequence freshness is distinct from individual sensor freezing. Simulation seconds are not wall-clock timestamps. The collector will add UTC acquisition timestamps. Use distinct run IDs for separate runs in a shared historian.
 
-## Exercises
-
-1. Run N06 and compare seconds 59–61 with N01 using the same seed. Why should a one-sample spike not become a persistent advisory incident?
-2. Run F05. Pressure remains identical after second 60 while pump flow changes. Why is a quality mask alone insufficient?
-3. Run F07. Verify the ambient column is empty and mask is 1024. Why must thermal diagnostics report unavailable rather than normal?
-4. Compare N02 and F08: hot healthy equipment versus cooling degradation. A later detector must account for load and thermal dynamics, not just temperature.
-
 ## Scope
 
-This is a digital measurement surrogate, not an electrical 4–20 mA circuit or calibrated industrial instrument. No Modbus transport yet. F06 is reserved for transport failure. No diagnostic performance has been measured. All data and coefficients are synthetic.
+This is a digital measurement surrogate, not an electrical 4–20 mA circuit or calibrated industrial instrument. Transport and diagnostic evaluation are documented separately. All data and coefficients are synthetic.

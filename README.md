@@ -22,11 +22,7 @@ I wanted to explore how an IT system could bring those measurements together, re
 
 The dashboard supports light and dark modes. The equipment library is accessible from its navigation bar.
 
-![Operations dashboard — dark mode](docs/images/dashboard-dark.png)
-
-![Operations dashboard — light mode](docs/images/dashboard-light.png)
-
-![3D equipment library](docs/images/equipment.png)
+<!-- Dashboard screenshots can be stored in docs/images/. -->
 
 ## Case study: distinguishing a hot afternoon from a cooling fault
 
@@ -54,7 +50,7 @@ flowchart LR
 
 I used OpenModelica to model fluid circulation and motor cooling, and Falstad to explore a 4–20 mA pressure transmitter circuit. Python combines exported simulation data with virtual drilling measurements. A read-only Modbus TCP interface transfers measurements to a SQLite database. The browser interface presents the results without requiring specialist software.
 
-The 3D equipment library uses procedural geometry and is a separate educational reference, not a live animated site model.
+The 3D equipment library uses procedural geometry. An integrated illustrative drilling pad combines the equipment, circulation routes, a shortened wellbore and a separate production well. Open the [site viewer](http://localhost:8080/digital_twin/#site) after starting the application. The geometry is not yet animated by telemetry.
 
 ## Try it
 

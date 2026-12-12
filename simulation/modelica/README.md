@@ -1,7 +1,5 @@
 # Browser mud circulation experiment (v1.1)
 
-Open https://playground.openmodelica.org/latest/ once, preferably on Wi-Fi. Browser assets may be large; their size is unverified. No local install or Python packages are required for this experiment. If the site cannot load, use the existing offline Python backend instead.
-
 1. Open or create a Modelica model in the playground's text editor (interface may vary). Paste the entire `MudCirculation.mo` file. The class name is `MudCirculation`.
 2. Simulate from 0 to 150 seconds, output interval 1 second. Plot `pressure_bar`, `flow_in_lps`, `flow_out_lps`, `tank_volume_m3`, `mud_c` and `balance_error_m3` separately by units.
 3. Change `scenario = 1` in the source to 2, 3 or 4, then simulate again. Keep other parameters identical. Save screenshots or export CSV if the interface offers that option. Keep time and column names; do not rename fault parameters as sensor readings.

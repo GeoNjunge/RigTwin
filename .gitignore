@@ -6,3 +6,5 @@ data/trace.csv
 *.db
 *.db-wal
 *.db-shm
+
+/learn/
