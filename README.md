@@ -22,7 +22,11 @@ I wanted to explore how an IT system could bring those measurements together, re
 
 The dashboard supports light and dark modes. The equipment library is accessible from its navigation bar.
 
-<!-- Dashboard screenshots can be stored in docs/images/. -->
+![Operations dashboard — dark mode](docs/images/dashboard-dark.png)
+
+![Operations dashboard — light mode](docs/images/dashboard-light.png)
+
+![3D equipment library](docs/images/equipment.png)
 
 ## Case study: distinguishing a hot afternoon from a cooling fault
 
@@ -79,3 +83,11 @@ This is an independent educational prototype inspired by the GW70 drilling opera
 The project helped me connect software engineering with fluid mechanics, industrial instrumentation and field operations. The main lesson was that useful monitoring depends not only on collecting data, but also on understanding the physical process that produces it.
 
 Further implementation notes are in [docs](docs/), including [deployment instructions](docs/DEPLOYMENT.md).
+
+## Equipment telemetry
+
+The integrated site supports recorded run selection, equipment inspection and illustrative telemetry-driven animation. See [equipment telemetry](docs/LIVE_TWIN.md).
+
+## Incident reconstruction
+
+The 3D viewer links detected incidents to candidate equipment and replays recorded measurements around the event. Missing samples are shown as unavailable. See [incident playback](docs/INCIDENT_PLAYBACK.md) for the diagnostic mapping and limitations.
