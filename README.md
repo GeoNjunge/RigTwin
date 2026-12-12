@@ -22,7 +22,9 @@ I wanted to explore how an IT system could bring those measurements together, re
 
 The dashboard supports light and dark modes. The equipment library is accessible from its navigation bar.
 
-![Operations dashboard — dark mode](docs/images/dashboard-dark.png)
+![Operations dashboard — dark mode](docs/images/dashboard-dark1.png)
+
+![Operations dashboard — dark mode](docs/images/dashboard-dark2.png)
 
 ![Operations dashboard — light mode](docs/images/dashboard-light.png)
 
