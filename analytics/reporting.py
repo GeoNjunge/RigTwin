@@ -13,7 +13,7 @@ def shift_report(rows,start,end):
     for r in selected:
         nxt=by_time.get(r['sim_seconds']+1)
         if nxt is None or nxt['sequence']!=r['sequence']+1: continue
-        if r['operating_state']==2:
+        if nxt['operating_state']==2:
             drilling+=1
             if valid(r,'depth_m') and valid(nxt,'depth_m'):
                 progress+=nxt['depth_m']-r['depth_m']; depth_intervals+=1

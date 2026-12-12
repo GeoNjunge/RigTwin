@@ -93,3 +93,7 @@ The integrated site supports recorded run selection, equipment inspection and il
 ## Incident reconstruction
 
 The 3D viewer links detected incidents to candidate equipment and replays recorded measurements around the event. Missing samples are shown as unavailable. See [incident playback](docs/INCIDENT_PLAYBACK.md) for the diagnostic mapping and limitations.
+
+## Operational cycle
+
+Hosted run 3 demonstrates a compressed drilling cycle with measured-state utilization, connection durations and an operational timeline. See [operational assumptions](docs/OPERATIONS.md).

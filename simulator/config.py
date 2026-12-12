@@ -6,6 +6,8 @@ class Mode(IntEnum):
     STARTUP=1
     DRILLING=2
     SHUTDOWN=3
+    CIRCULATION=4
+    CONNECTION=5
 
 @dataclass(frozen=True)
 class Config:

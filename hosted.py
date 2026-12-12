@@ -26,6 +26,7 @@ def main():
                     for row in rows: plc.publish(row); poll(client,h)
                 finally: tcp.shutdown(); worker.join()
             for row,_ in synthetic('N02',1800,run_id=1): h.record(row)
+            for row,_ in synthetic('CYCLE',1800,run_id=3): h.record(row)
         finally: h.close()
         with make_server(db,int(os.environ.get('PORT','8080')),host='0.0.0.0',public=True) as server:
             print('RigTwin hosted demonstration ready',flush=True); server.serve_forever()

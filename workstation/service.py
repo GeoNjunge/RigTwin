@@ -14,6 +14,9 @@ class Service:
             if action=='runs': return h.summary()
             rows=h.history(run)
             if not rows: raise ValueError('Run has no telemetry')
+            if action=='operations':
+                from analytics.operations import summarize
+                return summarize(rows)
             if action=='live': return rows[-1]
             if action=='history': return [r for r in rows if start<=r['sim_seconds']<=(end if end is not None else rows[-1]['sim_seconds'])]
             if action=='trends':

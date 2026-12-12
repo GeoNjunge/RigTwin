@@ -29,7 +29,7 @@ def make_server(path,port=8080,host="127.0.0.1",public=False):
                     try: result=[dict(r) for r in h.db.execute('SELECT * FROM telemetry WHERE run_id=? AND sequence>? ORDER BY sequence LIMIT 500',(run,after))]
                     finally: h.close()
                     return self.send(result)
-                routes={'/api/runs':'runs','/api/live':'live','/api/history':'history','/api/trends':'trends','/api/incidents':'incidents','/api/incident':'incident','/api/report':'report','/api/export':'report'}
+                routes={'/api/operations':'operations','/api/runs':'runs','/api/live':'live','/api/history':'history','/api/trends':'trends','/api/incidents':'incidents','/api/incident':'incident','/api/report':'report','/api/export':'report'}
                 if u.path not in routes: return self.send({'error':'Not found'},status=404)
                 get=lambda k,d=None: int(q[k][0]) if k in q else d
                 result=service.read(routes[u.path],get('run'),get('start',0),get('end'),get('index',0))
